@@ -7,20 +7,19 @@ import { SectionLabel } from "@/components/site/SectionLabel";
 import { AccentWord } from "@/components/site/AccentWord";
 import { genresOf, getPublishedSeries, toLocale, toView } from "@/lib/portfolio";
 import { exposureLine, placeholderStyle } from "@/lib/photo-view";
+import { ownerFirstName, ownerFullName } from "@/lib/owner";
 
 // Series and photos come from the database (filled by the Nextcloud sync).
 export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ locale: string }> };
 
-const fullName = () => process.env.NEXT_PUBLIC_FULL_NAME || "Photographer";
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Site.home" });
   const seo = await getTranslations({ locale, namespace: "photography.PhotographyPageSEO" });
   return {
-    title: { absolute: t("metaTitle", { name: fullName().split(" ")[0] }) },
+    title: { absolute: t("metaTitle", { name: ownerFirstName }) },
     description: seo("description"),
   };
 }
@@ -37,7 +36,6 @@ export default async function HomePage({ params }: Props) {
   const best = (list: typeof all) => list.find((p) => (p.rating ?? 0) >= 5) ?? list[0] ?? null;
   const hero = best(all.filter((p) => p.width >= p.height)) ?? series[0]?.cover ?? null;
   const heroPortrait = best(all.filter((p) => p.height > p.width)) ?? hero;
-  const firstName = fullName().split(" ")[0];
 
   return (
     <>
@@ -70,7 +68,7 @@ export default async function HomePage({ params }: Props) {
         </div>
 
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1800px] px-6 pb-10 sm:px-12 sm:pb-14">
-          <p className="readout text-white/75">{t("kicker")} — {fullName()}</p>
+          <p className="readout text-white/75">{t("kicker")} — {ownerFullName}</p>
           <h1 className="display display-xl mt-3 max-w-[14ch] text-[15vw] sm:text-[9vw] lg:text-[7.5vw]">
             {t("headlineA")} <span className="accent-serif">{t("headlineAccent")}</span> {t("headlineB")}
           </h1>
@@ -110,13 +108,18 @@ export default async function HomePage({ params }: Props) {
         <SectionLabel n={3}>{t("aboutLabel")}</SectionLabel>
         <div className="mt-8 grid gap-10 md:grid-cols-[3fr_2fr] md:items-end">
           <p className="display display-xl text-5xl sm:text-6xl lg:text-7xl">
-            <AccentWord text={t("aboutLine", { name: firstName })} word={firstName} className="text-rec" />
+            <AccentWord text={t("aboutLine", { name: ownerFirstName })} word={ownerFirstName} className="text-rec" />
           </p>
           <div className="md:justify-self-end">
             <p className="display text-3xl">{t("ctaTitle")}</p>
             <p className="mt-2 max-w-sm text-muted-foreground">{t("ctaText")}</p>
             <div className="mt-6 flex flex-wrap items-center gap-5">
-              <Link href="/sessions#plan" className="bg-foreground px-6 py-3 text-background transition hover:bg-rec hover:text-white">
+              <Link
+                href="/sessions#plan"
+                data-umami-event="cta_plan_shoot"
+                data-umami-event-location="home"
+                className="bg-foreground px-6 py-3 text-background transition hover:bg-rec hover:text-white"
+              >
                 {t("ctaButton")} →
               </Link>
               <Link href="/about" className="link-slide pb-0.5">{t("aboutLink")}</Link>

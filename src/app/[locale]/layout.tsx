@@ -15,8 +15,11 @@ import {
 import "../globals.css";
 
 import { routing, isValidLocale } from "@/i18n/routing";
+import { ownerFirstName, ownerFullName } from "@/lib/owner";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/Theme-Provider";
+import { AnalyticsEnhancer } from "@/components/analytics/AnalyticsEnhancer";
+import { UmamiRecorder } from "@/components/analytics/UmamiRecorder";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { AppTabBar } from "@/components/site/AppTabBar";
@@ -43,8 +46,7 @@ export async function generateMetadata({
     namespace: "photography.PhotographyPageSEO",
   });
 
-  const fullName = process.env.NEXT_PUBLIC_FULL_NAME || "Photographer";
-  const firstName = fullName.split(" ")[0];
+  const firstName = ownerFirstName;
   const siteTitle = t("siteName", { name: firstName });
   const photographyDomain = process.env.NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN;
   const baseUrl = `https://${photographyDomain}`;
@@ -116,8 +118,12 @@ export default async function LocaleLayout({ children, params }: Props) {
   setRequestLocale(locale);
 
   const messages = await getMessages();
-  const fullName = process.env.NEXT_PUBLIC_FULL_NAME || "Photographer";
+  const fullName = ownerFullName;
   const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID;
+  const umamiDomains = (process.env.NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN ?? "")
+    .replace(/^https?:\/\//, "")
+    .replace(/\/.*$/, "")
+    .trim();
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -131,6 +137,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            <AnalyticsEnhancer />
             <div className="relative flex min-h-dvh flex-col bg-background">
               <SiteHeader name={fullName} />
               <main className="flex-1 pt-14">{children}</main>
@@ -138,11 +145,16 @@ export default async function LocaleLayout({ children, params }: Props) {
               <AppTabBar />
             </div>
             {umamiWebsiteId && (
-              <Script
-                src="/api/sys-client"
-                data-website-id={umamiWebsiteId}
-                strategy="afterInteractive"
-              />
+              <>
+                <Script
+                  src="/api/sys-client"
+                  data-website-id={umamiWebsiteId}
+                  data-domains={umamiDomains || undefined}
+                  data-performance="true"
+                  strategy="afterInteractive"
+                />
+                <UmamiRecorder websiteId={umamiWebsiteId} />
+              </>
             )}
           </ThemeProvider>
         </NextIntlClientProvider>

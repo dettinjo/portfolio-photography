@@ -24,7 +24,11 @@ export async function OfferingBlock({
   ];
 
   return (
-    <article id={offering.slug} className="grid scroll-mt-20 gap-10 md:grid-cols-2 md:gap-16">
+    <article
+      id={offering.slug}
+      data-umami-package={offering.slug}
+      className="grid scroll-mt-20 gap-10 md:grid-cols-2 md:gap-16"
+    >
       <div className={index % 2 ? "md:order-2" : undefined}>
         <JustifiedGrid photos={offering.photos} hrefPrefix={`${prefix}/p/`} className="[--row-h:220px] lg:[--row-h:260px]" />
       </div>
@@ -63,6 +67,8 @@ export async function OfferingBlock({
           <Link
             href={`/sessions?offering=${offering.slug}#plan`}
             scroll={false}
+            data-umami-event="package_selected"
+            data-umami-event-package={offering.slug}
             className="bg-foreground px-6 py-3 text-background transition hover:bg-rec hover:text-white"
           >
             {t("plan")} →

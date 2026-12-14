@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { ownerFirstName } from "@/lib/owner";
 
 export default function manifest(): MetadataRoute.Manifest {
-  const firstName = (process.env.NEXT_PUBLIC_FULL_NAME || "Photographer").split(" ")[0];
+  const firstName = ownerFirstName;
   return {
     id: "/",
     name: `Photos by ${firstName}`,

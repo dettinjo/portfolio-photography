@@ -1,8 +1,9 @@
 // Emails to clients about the portal: sign-in links and invitations.
 import { ADMIN_TO, MAIL_FROM, transporter } from './mailer'
+import { brandName, ownerFirstName } from './owner'
 import { escapeHtml as e } from './security'
 
-const FROM = `"Site Owner Photography" <${MAIL_FROM}>`
+const FROM = `"${brandName}" <${MAIL_FROM}>`
 
 const COPY = {
   en: {
@@ -51,13 +52,13 @@ export async function sendSignInEmail(opts: {
     from: FROM,
     to: opts.to,
     subject,
-    text: `${c.hi(opts.name)}\n\n${body}\n\n${opts.url}\n\n${c.ignore}\n\nOwner`,
+    text: `${c.hi(opts.name)}\n\n${body}\n\n${opts.url}\n\n${c.ignore}\n\n${ownerFirstName}`,
     html: `<div style="font-family:sans-serif;max-width:560px;color:#111;line-height:1.5">
       <p>${e(c.hi(opts.name))}</p>
       <p>${e(body)}</p>
       <p style="margin:28px 0"><a href="${e(opts.url)}" style="background:#111;color:#fff;padding:12px 22px;text-decoration:none;display:inline-block">${e(c.button)} →</a></p>
       <p style="color:#777;font-size:13px">${e(c.ignore)}</p>
-      <p>Owner</p>
+      <p>${e(ownerFirstName)}</p>
     </div>`,
   })
 }
@@ -92,12 +93,12 @@ export async function sendPreviewsReadyEmail(opts: {
     from: FROM,
     to: opts.to,
     subject: c.subject(opts.projectTitle),
-    text: `${c.hi(opts.name)}\n\n${c.body(opts.count)}\n\n${opts.url}\n\nOwner`,
+    text: `${c.hi(opts.name)}\n\n${c.body(opts.count)}\n\n${opts.url}\n\n${ownerFirstName}`,
     html: `<div style="font-family:sans-serif;max-width:560px;color:#111;line-height:1.5">
       <p>${e(c.hi(opts.name))}</p>
       <p>${e(c.body(opts.count))}</p>
       <p style="margin:28px 0"><a href="${e(opts.url)}" style="background:#111;color:#fff;padding:12px 22px;text-decoration:none;display:inline-block">${e(c.button)} →</a></p>
-      <p>Owner</p>
+      <p>${e(ownerFirstName)}</p>
     </div>`,
   })
 }
@@ -134,12 +135,12 @@ export async function sendSelectionConfirmation(opts: {
     from: FROM,
     to: opts.to,
     subject: c.subject(opts.projectTitle),
-    text: `${c.hi(opts.name)}\n\n${paragraphs.join('\n\n')}\n\n${opts.url}\n\nOwner`,
+    text: `${c.hi(opts.name)}\n\n${paragraphs.join('\n\n')}\n\n${opts.url}\n\n${ownerFirstName}`,
     html: `<div style="font-family:sans-serif;max-width:560px;color:#111;line-height:1.5">
       <p>${e(c.hi(opts.name))}</p>
       ${paragraphs.map((p) => `<p>${e(p)}</p>`).join('')}
       <p><a href="${e(opts.url)}">${e(opts.url)}</a></p>
-      <p>Owner</p>
+      <p>${e(ownerFirstName)}</p>
     </div>`,
   })
 }
@@ -189,11 +190,11 @@ export async function sendProposalEmail(opts: { to: string; name: string; locale
     from: FROM,
     to: opts.to,
     subject: c.subject(opts.projectTitle),
-    text: `${hi}\n\n${c.body}\n\n${opts.url}\n\nOwner`,
+    text: `${hi}\n\n${c.body}\n\n${opts.url}\n\n${ownerFirstName}`,
     html: `<div style="font-family:sans-serif;max-width:560px;color:#111;line-height:1.5">
       <p>${e(hi)}</p><p>${e(c.body)}</p>
       <p style="margin:28px 0"><a href="${e(opts.url)}" style="background:#111;color:#fff;padding:12px 22px;text-decoration:none;display:inline-block">${e(c.button)} →</a></p>
-      <p>Owner</p></div>`,
+      <p>${e(ownerFirstName)}</p></div>`,
   })
 }
 
@@ -228,9 +229,9 @@ export async function sendPaymentReceived(opts: {
     from: FROM,
     to: opts.to,
     subject: c.subject(opts.projectTitle),
-    text: `${hi}\n\n${body}\n\n${opts.url}\n\nOwner`,
+    text: `${hi}\n\n${body}\n\n${opts.url}\n\n${ownerFirstName}`,
     html: `<div style="font-family:sans-serif;max-width:560px;color:#111;line-height:1.5">
-      <p>${e(hi)}</p><p>${e(body)}</p><p><a href="${e(opts.url)}">${e(opts.url)}</a></p><p>Owner</p></div>`,
+      <p>${e(hi)}</p><p>${e(body)}</p><p><a href="${e(opts.url)}">${e(opts.url)}</a></p><p>${e(ownerFirstName)}</p></div>`,
   })
 }
 
@@ -257,8 +258,8 @@ export async function sendProposalAccepted(opts: { projectTitle: string; client:
 }
 
 const REPLY = {
-  en: { subject: (p: string) => `New message from Owner — ${p}`, button: 'Reply' },
-  de: { subject: (p: string) => `Neue Nachricht von Owner — ${p}`, button: 'Antworten' },
+  en: { subject: (p: string) => `New message from ${ownerFirstName} — ${p}`, button: 'Reply' },
+  de: { subject: (p: string) => `Neue Nachricht von ${ownerFirstName} — ${p}`, button: 'Antworten' },
 }
 
 /** To a client: the photographer wrote in the project thread. */
@@ -269,7 +270,7 @@ export async function sendMessageToClient(opts: { to: string; name: string; loca
     from: FROM,
     to: opts.to,
     subject: c.subject(opts.projectTitle),
-    text: `${hi}\n\n${opts.body}\n\n${opts.url}\n\nOwner`,
+    text: `${hi}\n\n${opts.body}\n\n${opts.url}\n\n${ownerFirstName}`,
     html: `<div style="font-family:sans-serif;max-width:560px;color:#111;line-height:1.5">
       <p>${e(hi)}</p>
       <blockquote style="margin:16px 0;padding:12px 16px;border-left:3px solid #ff5a1f;background:#f6f4ef;white-space:pre-wrap">${e(opts.body)}</blockquote>
@@ -319,11 +320,11 @@ const longDate = (iso: string, locale: 'en' | 'de') =>
 
 function buttonMail(hi: string, body: string, url: string, button: string) {
   return {
-    text: `${hi}\n\n${body}\n\n${url}\n\nOwner`,
+    text: `${hi}\n\n${body}\n\n${url}\n\n${ownerFirstName}`,
     html: `<div style="font-family:sans-serif;max-width:560px;color:#111;line-height:1.5">
       <p>${e(hi)}</p>${body.split('\n\n').map((x) => `<p>${e(x)}</p>`).join('')}
       <p style="margin:28px 0"><a href="${e(url)}" style="background:#111;color:#fff;padding:12px 22px;text-decoration:none;display:inline-block">${e(button)} →</a></p>
-      <p>Owner</p></div>`,
+      <p>${e(ownerFirstName)}</p></div>`,
   }
 }
 

@@ -185,6 +185,7 @@ export function PhotoViewer({ photos, index, onIndexChange, onClose }: PhotoView
                 ? `${locale === "de" ? "/de" : ""}/sessions?genre=${photo.genre}&photo=${photo.id}#plan`
                 : `${locale === "de" ? "/de" : ""}/contact?photo=${photo.id}`
             }
+            data-umami-event="cta_book_similar"
             className="mt-6 inline-block bg-white px-4 py-2 text-sm text-black transition hover:bg-rec hover:text-white"
           >
             {t("bookSimilar")}

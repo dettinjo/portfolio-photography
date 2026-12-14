@@ -11,7 +11,12 @@ export async function SeriesCard({ series, index = 0 }: { series: PortfolioSerie
   const t = await getTranslations("Site.home");
   const cover = series.cover;
   return (
-    <Link href={`/work/${series.slug}`} className="group block">
+    <Link
+      href={`/work/${series.slug}`}
+      data-umami-event="gallery_opened"
+      data-umami-event-slug={series.slug}
+      className="group block"
+    >
       <div
         className={`${TILTS[index % TILTS.length]} bg-[#fbfaf7] p-2.5 pb-12 shadow-[0_1px_2px_rgba(0,0,0,0.08),0_12px_30px_-12px_rgba(0,0,0,0.35)] transition duration-500 ease-out group-hover:-translate-y-1 group-hover:rotate-0 sm:p-3 sm:pb-14 dark:bg-[#e9e6df]`}
       >

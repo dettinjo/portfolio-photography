@@ -5,6 +5,7 @@ import { type Billing, getBilling } from '@/lib/billing'
 import { getPayloadClient } from '@/lib/payload'
 import type { Locale } from '@/lib/portfolio'
 import { isStage, type Stage } from '@/lib/stages'
+import { ownerFirstName } from '@/lib/owner'
 import { proposalSummary, type ProposalSummary } from '@/lib/proposal'
 
 export interface PortalProjectSummary {
@@ -224,7 +225,7 @@ export async function getProofing(client: Client, slug: string): Promise<Proofin
           body: c.body,
           x: c.x ?? null,
           y: c.y ?? null,
-          author: author ? firstName(author) : 'Owner',
+          author: author ? firstName(author) : ownerFirstName,
           mine: author === client.id,
           fromPhotographer: !author,
           resolved: Boolean(c.resolved),
@@ -280,7 +281,7 @@ export interface ThreadItem {
 export async function getThread(client: Client, project: Project): Promise<ThreadItem[]> {
   const payload = await getPayloadClient()
   const clients = (project.clients ?? []).filter((c): c is Client => typeof c === 'object' && c !== null)
-  const name = (id: number | null | undefined) => (id ? clients.find((c) => c.id === id)?.name.split(' ')[0] ?? '—' : 'Owner')
+  const name = (id: number | null | undefined) => (id ? clients.find((c) => c.id === id)?.name.split(' ')[0] ?? '—' : ownerFirstName)
   const relId = (v: unknown) => (typeof v === 'object' && v !== null ? (v as { id: number }).id : (v as number | null))
 
   const [messages, comments] = await Promise.all([
@@ -420,7 +421,7 @@ export async function getDelivery(project: Project, client?: Client): Promise<De
         status: r.status,
         round: r.round,
         mine: Boolean(client && author === client.id),
-        author: clients.find((c) => c.id === author)?.name.split(' ')[0] ?? 'Owner',
+        author: clients.find((c) => c.id === author)?.name.split(' ')[0] ?? ownerFirstName,
       }
     }),
     bytes: res.docs.reduce((sum, p) => sum + (p.bytes ?? 0), 0),

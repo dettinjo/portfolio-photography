@@ -21,7 +21,14 @@ export async function SiteFooter({ name }: { name: string }) {
             <Link href="/kind-words" className="hover:text-foreground">{t("kindWords")}</Link>
             <Link href="/c" className="hover:text-foreground">{t("clientLogin")}</Link>
             {instagram && (
-              <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+              <a
+                href={`https://instagram.com/${instagram}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-umami-event="instagram_link_clicked"
+                data-umami-event-location="footer"
+                className="hover:text-foreground"
+              >
                 Instagram ↗
               </a>
             )}

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { transporter, MAIL_FROM, ADMIN_TO } from "@/lib/mailer";
+import { brandName } from "@/lib/owner";
 import { pushAdmins } from "@/lib/push";
 import { clientIp, escapeHtml, isEmail, rateLimit, singleLine } from "@/lib/security";
 
@@ -34,7 +35,7 @@ export async function POST(req: NextRequest) {
   try {
     void pushAdmins("✉️ New message", `${name}: ${message.slice(0, 100)}`, "/studio", "contact");
     await transporter.sendMail({
-      from: `"Site Owner Photography" <${MAIL_FROM}>`,
+      from: `"${brandName}" <${MAIL_FROM}>`,
       to: ADMIN_TO,
       replyTo: { name, address: email },
       subject: `New contact message from ${name}`,
@@ -54,7 +55,7 @@ export async function POST(req: NextRequest) {
 
     // Auto-reply to sender
     await transporter.sendMail({
-      from: `"Site Owner Photography" <${MAIL_FROM}>`,
+      from: `"${brandName}" <${MAIL_FROM}>`,
       to: { name, address: email },
       subject: "Thanks for reaching out!",
       html: `
@@ -63,7 +64,7 @@ export async function POST(req: NextRequest) {
           <p>Thanks for your message — I'll get back to you as soon as possible.</p>
           <hr style="border:none;border-top:1px solid #eee;margin:24px 0">
           <p style="color:#666;font-size:13px">
-            Site Owner Photography ·
+            ${escapeHtml(brandName)} ·
             <a href="https://${escapeHtml(domain)}">${escapeHtml(domain)}</a>
           </p>
         </div>
