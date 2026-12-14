@@ -19,6 +19,7 @@ export async function POST(request: NextRequest) {
         "Content-Type":
           request.headers.get("Content-Type") ?? "application/json",
         "User-Agent": request.headers.get("User-Agent") ?? "",
+        ...(request.headers.get("x-umami-cache") ? { "x-umami-cache": request.headers.get("x-umami-cache") as string } : {}),
         // Forward real visitor IP so Umami can geo-locate correctly
         "X-Forwarded-For":
           request.headers.get("x-forwarded-for") ??

@@ -7,6 +7,7 @@ const MAX_BODY_BYTES = 1024 * 1024;
 function visitorHeaders(request: NextRequest): Record<string, string> {
   return {
     "User-Agent": request.headers.get("User-Agent") ?? "",
+    ...(request.headers.get("x-umami-cache") ? { "x-umami-cache": request.headers.get("x-umami-cache") as string } : {}),
     "X-Forwarded-For":
       request.headers.get("x-forwarded-for") ??
       request.headers.get("x-real-ip") ??
