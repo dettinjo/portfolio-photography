@@ -32,10 +32,10 @@ jobs:
           push: true
           tags: ghcr.io/${{ github.repository }}:latest
           build-args: |
-            NEXT_PUBLIC_FULL_NAME=Joel Dettinger
-            NEXT_PUBLIC_LINKEDIN_USERNAME=joeldettinger
-            NEXT_PUBLIC_INSTAGRAM_USERNAME=joeldettinger
-            NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN=photosby.joeldettinger.de
+            NEXT_PUBLIC_FULL_NAME=${{ vars.NEXT_PUBLIC_FULL_NAME }}
+            NEXT_PUBLIC_LINKEDIN_USERNAME=${{ vars.NEXT_PUBLIC_LINKEDIN_USERNAME }}
+            NEXT_PUBLIC_INSTAGRAM_USERNAME=${{ vars.NEXT_PUBLIC_INSTAGRAM_USERNAME }}
+            NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN=${{ vars.NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN }}
           cache-from: type=gha,scope=photography
           cache-to: type=gha,mode=max,scope=photography
 

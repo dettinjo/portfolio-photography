@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Instagram, CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
+import { trackUmamiEvent } from "@/lib/umami";
 
 export function ContactSection({
   defaultMessage = "",
@@ -45,12 +46,15 @@ export function ContactSection({
 
       if (response.ok) {
         setSubmissionStatus("success");
+        trackUmamiEvent("contact_form_result", { status: "success", form: "contact" });
       } else {
         setSubmissionStatus("error");
+        trackUmamiEvent("contact_form_result", { status: "error", form: "contact" });
       }
     } catch (error) {
       console.error("Form submission error:", error);
       setSubmissionStatus("error");
+      trackUmamiEvent("contact_form_result", { status: "error", form: "contact" });
     }
   };
 

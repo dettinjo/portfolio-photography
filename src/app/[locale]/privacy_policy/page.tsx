@@ -1,11 +1,23 @@
 import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("PrivacyPage");
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "PrivacyPage" });
+  const title = t("title");
 
   return {
-    title: t("title"),
+    title: { absolute: title },
+    openGraph: { title },
+    robots: {
+      index: false,
+      follow: true,
+      googleBot: { index: false, follow: true },
+    },
   };
 }
 

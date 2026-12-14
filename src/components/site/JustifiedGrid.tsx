@@ -32,6 +32,8 @@ export function JustifiedGrid({ photos, hrefPrefix, onOpen, eager = 0, className
           <a
             key={photo.id}
             href={`${hrefPrefix}${photo.id}`}
+            data-umami-event="photo_opened"
+            data-umami-event-gallery={photo.seriesSlug ?? photo.genre ?? "portfolio"}
             onClick={(event) => {
               if (!onOpen || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
               event.preventDefault();

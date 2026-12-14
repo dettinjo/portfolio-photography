@@ -102,6 +102,7 @@ export default async function PhotoPage({ params }: Props) {
                 ? `/sessions?genre=${series.genre.slug}&photo=${photo.id}#plan`
                 : `/contact?photo=${photo.id}`
             }
+            data-umami-event="cta_book_similar"
             className="bg-white px-5 py-2.5 text-sm text-black transition hover:bg-rec hover:text-white"
           >
             {t("bookSimilar")}

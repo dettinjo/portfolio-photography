@@ -1,5 +1,6 @@
 // src/app/robots.ts
 import { MetadataRoute } from "next";
+import { AI_CRAWLERS } from "@/lib/ai-crawlers";
 
 export default function robots(): MetadataRoute.Robots {
   const photographyDomain = process.env.NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN || "";
@@ -22,8 +23,12 @@ export default function robots(): MetadataRoute.Robots {
           "/register/",
         ],
       },
+      {
+        userAgent: [...AI_CRAWLERS],
+        disallow: "/",
+      },
     ],
     // The sitemap is on the main domain
-    sitemap: [`https://${photographyDomain}/sitemap.xml`],
+    sitemap: photographyDomain ? [`https://${photographyDomain}/sitemap.xml`] : undefined,
   };
 }

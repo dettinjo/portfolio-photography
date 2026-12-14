@@ -1,6 +1,7 @@
 // Emails for "Plan your shoot": a notification to the photographer and a
 // confirmation to the client (in their language).
 import { ADMIN_TO, MAIL_FROM, transporter } from './mailer'
+import { brandName, ownerFirstName } from './owner'
 import { escapeHtml as e, singleLine } from './security'
 
 export interface InquiryMail {
@@ -22,7 +23,7 @@ export interface InquiryMail {
   photoUrl?: string
 }
 
-const FROM = `"Joel Dettinger Photography" <${MAIL_FROM}>`
+const FROM = `"${brandName}" <${MAIL_FROM}>`
 const SITE = process.env.NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN
   ? `https://${process.env.NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN}`
   : 'https://photosby.joeldettinger.de'
@@ -35,7 +36,7 @@ const COPY = {
     summary: 'What you sent',
     labels: { what: 'What', when: 'When', where: 'Where', size: 'Size', budget: 'Budget', message: 'Message' },
     flexible: 'flexible',
-    sign: 'Joel',
+    sign: ownerFirstName,
   },
   de: {
     subject: 'Angekommen — deine Shooting-Anfrage',
@@ -44,7 +45,7 @@ const COPY = {
     summary: 'Deine Angaben',
     labels: { what: 'Was', when: 'Wann', where: 'Wo', size: 'Umfang', budget: 'Budget', message: 'Nachricht' },
     flexible: 'flexibel',
-    sign: 'Joel',
+    sign: ownerFirstName,
   },
 }
 

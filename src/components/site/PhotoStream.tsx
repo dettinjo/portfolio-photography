@@ -33,6 +33,8 @@ export function PhotoStream({ photos, genres = [], eager = 6 }: PhotoStreamProps
               role="tab"
               aria-selected={genre === g.slug}
               onClick={() => setGenre(g.slug)}
+              data-umami-event="gallery_opened"
+              data-umami-event-slug={g.slug ?? "all"}
               className={cn(
                 "flex items-center gap-2 py-1 transition-colors",
                 genre === g.slug ? "text-foreground" : "text-muted-foreground hover:text-foreground",
