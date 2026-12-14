@@ -1,4 +1,4 @@
-// "joel dettinger●" — lowercase, condensed, with the recording dot.
+// Lowercase, condensed wordmark with the recording dot.
 export function Wordmark({ name, className = "" }: { name: string; className?: string }) {
   return (
     <span className={`display inline-flex items-baseline gap-1 text-[1.6rem] lowercase leading-none tracking-normal ${className}`}>

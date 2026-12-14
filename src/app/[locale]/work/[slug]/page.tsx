@@ -5,6 +5,7 @@ import type { ImageGallery, WithContext } from "schema-dts";
 import { Link } from "@/i18n/navigation";
 import { PhotoStream } from "@/components/site/PhotoStream";
 import { getPublishedSeries, getSeriesBySlug, toLocale, toView } from "@/lib/portfolio";
+import { ownerFirstName } from "@/lib/owner";
 import { fetchApprovedReviews } from "@/lib/payload";
 
 export const dynamic = "force-dynamic";
@@ -18,8 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const series = await getSeriesBySlug(slug, toLocale(locale));
   if (!series?.photos.length) return {};
   const t = await getTranslations({ locale, namespace: "photography.AlbumPageSEO" });
-  const name = (process.env.NEXT_PUBLIC_FULL_NAME || "Photographer").split(" ")[0];
-  const description = series.story ?? t("description", { title: series.title, name });
+  const description = series.story ?? t("description", { title: series.title, name: ownerFirstName });
   const path = `/work/${slug}`;
   return {
     title: series.title,
@@ -111,7 +111,12 @@ export default async function SeriesPage({ params }: Props) {
           <ul className="mt-4 flex flex-wrap gap-x-10 gap-y-2">
             {others.map((s) => (
               <li key={s.id}>
-                <Link href={`/work/${s.slug}`} className="accent-serif text-4xl transition-colors hover:text-rec">
+                <Link
+                  href={`/work/${s.slug}`}
+                  data-umami-event="gallery_opened"
+                  data-umami-event-slug={s.slug}
+                  className="accent-serif text-4xl transition-colors hover:text-rec"
+                >
                   {s.title}
                 </Link>
               </li>

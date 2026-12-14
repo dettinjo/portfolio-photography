@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
+import { trackUmamiEvent } from "@/lib/umami";
 import { AvailabilityCalendar } from "@/components/site/AvailabilityCalendar";
 
 interface PlannerOffering {
@@ -53,6 +54,7 @@ export function ShootPlanner({ offerings, initialOffering, photoId }: ShootPlann
   const next = () => {
     if (!complete[step]) return setHint(true);
     setHint(false);
+    trackUmamiEvent("inquiry_step_completed", { step: step + 1, offering: what ?? "none" });
     setStep((s) => Math.min(s + 1, STEPS - 1));
   };
 
@@ -82,8 +84,16 @@ export function ShootPlanner({ offerings, initialOffering, photoId }: ShootPlann
         }),
       });
       setStatus(res.ok ? "done" : "error");
+      trackUmamiEvent("contact_form_result", {
+        status: res.ok ? "success" : "error",
+        form: "shoot_planner",
+      });
     } catch {
       setStatus("error");
+      trackUmamiEvent("contact_form_result", {
+        status: "error",
+        form: "shoot_planner",
+      });
     }
   };
 
@@ -277,6 +287,8 @@ export function ShootPlanner({ offerings, initialOffering, photoId }: ShootPlann
         <button
           type="button"
           onClick={() => setStep((s) => Math.max(0, s - 1))}
+          data-umami-event="inquiry_step_back"
+          data-umami-event-step={step + 1}
           className={cn("readout py-3", step === 0 && "invisible")}
         >
           ← {t("back")}
@@ -284,6 +296,8 @@ export function ShootPlanner({ offerings, initialOffering, photoId }: ShootPlann
         <button
           type="submit"
           disabled={status === "sending"}
+          data-umami-event={step < STEPS - 1 ? "inquiry_step_next" : "inquiry_form_submit"}
+          data-umami-event-step={step + 1}
           className="bg-foreground px-7 py-3.5 text-background transition hover:bg-rec hover:text-white disabled:opacity-60"
         >
           {step < STEPS - 1 ? `${t("next")} →` : status === "sending" ? t("sending") : `${t("send")} →`}

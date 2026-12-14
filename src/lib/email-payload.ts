@@ -1,7 +1,8 @@
 import { escapeHtml as e, singleLine } from './security'
 import { ADMIN_TO as ADMIN, MAIL_FROM, transporter } from './mailer'
+import { brandName } from './owner'
 
-const FROM = `"Joel Dettinger Photography" <${MAIL_FROM}>`
+const FROM = `"${brandName}" <${MAIL_FROM}>`
 const PORTFOLIO_URL = process.env.NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN
   ? `https://${process.env.NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN}`
   : 'https://photosby.joeldettinger.de'
@@ -41,7 +42,7 @@ export async function sendApprovalEmail({ to, clientName, albumTitle, approvalTo
         </p>
         <hr style="border:none;border-top:1px solid #eee;margin:32px 0">
         <p style="color:#666;font-size:12px">
-          Joel Dettinger Photography · <a href="${PORTFOLIO_URL}">${PORTFOLIO_URL}</a>
+          ${e(brandName)} · <a href="${PORTFOLIO_URL}">${PORTFOLIO_URL}</a>
         </p>
       </div>
     `,

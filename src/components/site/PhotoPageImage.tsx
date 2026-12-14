@@ -29,6 +29,8 @@ export function PhotoPageImage({ photos, index }: { photos: PhotoView[]; index: 
       <button
         type="button"
         onClick={() => setOpen(index)}
+        data-umami-event="photo_opened"
+        data-umami-event-gallery={photo.seriesSlug ?? photo.genre ?? "portfolio"}
         className="mx-auto block cursor-zoom-in"
         style={{ aspectRatio: `${photo.width} / ${photo.height}`, maxWidth: "100%", maxHeight: "calc(100svh - 9rem)" }}
       >

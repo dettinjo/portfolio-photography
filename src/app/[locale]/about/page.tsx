@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { Faq } from "@/components/site/Faq";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import { getAbout } from "@/lib/about";
+import { ownerFullName } from "@/lib/owner";
 import { toLocale } from "@/lib/portfolio";
 
 // Texts are edited in the admin panel ("About & FAQ").
@@ -28,7 +29,7 @@ export default async function AboutPage({ params }: Props) {
   const t = await getTranslations("Site.about");
   const fallback = await getTranslations("photography.PhotographyPage");
   const about = await getAbout(toLocale(locale));
-  const name = process.env.NEXT_PUBLIC_FULL_NAME || "Photographer";
+  const name = ownerFullName;
   const instagram = process.env.NEXT_PUBLIC_INSTAGRAM_USERNAME;
 
   const bio = about.bio.length ? about.bio : [fallback("profileBio")];
@@ -91,6 +92,8 @@ export default async function AboutPage({ params }: Props) {
           <div className="mt-10 flex flex-wrap items-center gap-5">
             <Link
               href="/contact"
+              data-umami-event="cta_contact"
+              data-umami-event-location="about"
               className="bg-foreground px-6 py-3 text-background transition hover:bg-rec hover:text-white"
             >
               {t("cta")} →
@@ -100,6 +103,8 @@ export default async function AboutPage({ params }: Props) {
                 href={`https://instagram.com/${instagram}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-umami-event="instagram_link_clicked"
+                data-umami-event-location="about"
                 className="link-slide flex items-center gap-2 pb-0.5"
               >
                 <Instagram className="h-4 w-4" /> {t("instagram")}

@@ -42,6 +42,25 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    const noIndexPaths = [
+      "/imprint",
+      "/:locale(en|de)/imprint",
+      "/privacy_policy",
+      "/:locale(en|de)/privacy_policy",
+      "/studio/:path*",
+      "/c/:path*",
+      "/:locale(en|de)/c/:path*",
+      "/s/:path*",
+      "/:locale(en|de)/s/:path*",
+      "/approve/:path*",
+      "/:locale(en|de)/approve/:path*",
+      "/connect/:path*",
+      "/:locale(en|de)/connect/:path*",
+      "/dashboard/:path*",
+      "/:locale(en|de)/dashboard/:path*",
+      "/admin/:path*",
+    ];
+
     return [
       {
         source: "/(.*)",
@@ -73,6 +92,15 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      ...noIndexPaths.map((source) => ({
+        source,
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      })),
     ];
   },
 };

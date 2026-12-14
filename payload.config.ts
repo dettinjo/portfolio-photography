@@ -32,6 +32,7 @@ import { AboutPage } from './src/payload/globals/AboutPage'
 import { Offerings } from './src/payload/collections/Offerings'
 import { Inquiries } from './src/payload/collections/Inquiries'
 import { smtpOptions } from './src/lib/mailer'
+import { brandName } from './src/lib/owner'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -90,7 +91,7 @@ export default buildConfig({
   }),
   email: nodemailerAdapter({
     defaultFromAddress: process.env.SMTP_FROM ?? 'photosby@joeldettinger.de',
-    defaultFromName: 'Joel Dettinger Photography',
+    defaultFromName: brandName,
     transportOptions: smtpOptions,
   }),
   sharp,

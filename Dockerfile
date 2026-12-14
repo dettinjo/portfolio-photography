@@ -19,12 +19,12 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 
 # NEXT_PUBLIC_* vars are baked into the JS bundle at build time.
-# Provide safe defaults so the build works in CI without explicit --build-arg.
-# These can be overridden: docker build --build-arg NEXT_PUBLIC_FULL_NAME="..."
-ARG NEXT_PUBLIC_FULL_NAME="Joel Dettinger"
-ARG NEXT_PUBLIC_LINKEDIN_USERNAME="joeldettinger"
-ARG NEXT_PUBLIC_INSTAGRAM_USERNAME="joeldettinger"
-ARG NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN="photosby.joeldettinger.de"
+# Defaults are empty strings so no personal data is stored in the repository.
+# Pass actual values via --build-arg NEXT_PUBLIC_FULL_NAME="..."
+ARG NEXT_PUBLIC_FULL_NAME=""
+ARG NEXT_PUBLIC_LINKEDIN_USERNAME=""
+ARG NEXT_PUBLIC_INSTAGRAM_USERNAME=""
+ARG NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN=""
 
 ENV NEXT_PUBLIC_FULL_NAME=$NEXT_PUBLIC_FULL_NAME
 ENV NEXT_PUBLIC_LINKEDIN_USERNAME=$NEXT_PUBLIC_LINKEDIN_USERNAME
